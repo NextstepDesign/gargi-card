@@ -27,6 +27,10 @@ const whatsappMessage = `Hello Gargi, I found your e-visiting card and would lik
 const whatsappUrl = `https://wa.me/${contact.phoneCompact.replace("+", "")}?text=${encodeURIComponent(whatsappMessage)}`;
 const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=16&data=${encodeURIComponent(vcard)}`;
 const toast = document.querySelector("#toast");
+const shareSheet = document.querySelector("#shareSheet");
+const nativeShareOption = document.querySelector("#nativeShareOption");
+const copyLinkOption = document.querySelector("#copyLinkOption");
+const copyContactOption = document.querySelector("#copyContactOption");
 
 document.querySelector("#qrCode").src = qrUrl;
 const whatsappLink = document.querySelector("#whatsappLink");
@@ -38,6 +42,24 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
   window.setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function openShareSheet() {
+  shareSheet.hidden = false;
+}
+
+function closeShareSheet() {
+  shareSheet.hidden = true;
+}
+
+async function copyText(text, successMessage) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMessage);
+    closeShareSheet();
+  } catch {
+    showToast("Copy is unavailable in this browser.");
+  }
 }
 
 const copyVcard = document.querySelector("#copyVcard");
@@ -52,7 +74,7 @@ if (copyVcard) {
   });
 }
 
-document.querySelector("#shareButton").addEventListener("click", async () => {
+async function shareContact() {
   const vcardFile = new File([vcard], "gargi-chandane.vcf", { type: "text/vcard" });
   const fileShareData = {
     title: "Gargi Chandane",
@@ -67,6 +89,7 @@ document.querySelector("#shareButton").addEventListener("click", async () => {
   if (navigator.share && (!navigator.canShare || navigator.canShare(fileShareData))) {
     try {
       await navigator.share(fileShareData);
+      closeShareSheet();
       return;
     } catch (error) {
       if (error.name === "AbortError") return;
@@ -76,21 +99,24 @@ document.querySelector("#shareButton").addEventListener("click", async () => {
   if (navigator.share) {
     try {
       await navigator.share(linkShareData);
+      closeShareSheet();
       return;
     } catch (error) {
       if (error.name === "AbortError") return;
     }
   }
 
-  const downloadUrl = URL.createObjectURL(new Blob([vcard], { type: "text/vcard" }));
-  const downloadLink = document.createElement("a");
-  downloadLink.href = downloadUrl;
-  downloadLink.download = "gargi-chandane.vcf";
-  document.body.append(downloadLink);
-  downloadLink.click();
-  downloadLink.remove();
-  window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-  showToast("Contact download started.");
+  openShareSheet();
+}
+
+document.querySelector("#shareButton").addEventListener("click", shareContact);
+nativeShareOption.addEventListener("click", shareContact);
+copyLinkOption.addEventListener("click", () => copyText(window.location.href, "Card link copied."));
+copyContactOption.addEventListener("click", () => {
+  copyText(`${contact.name}\n${contact.phone}\n${contact.emails.join("\n")}\n${contact.organization}\n${contact.address}`, "Contact details copied.");
+});
+document.querySelectorAll("[data-close-share]").forEach((element) => {
+  element.addEventListener("click", closeShareSheet);
 });
 
 if ("serviceWorker" in navigator) {

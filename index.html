@@ -9,7 +9,7 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/icon-192.png">
-    <link rel="stylesheet" href="./styles.css?v=3">
+    <link rel="stylesheet" href="./styles.css?v=4">
   </head>
   <body>
     <main class="screen">
@@ -48,7 +48,20 @@
       </section>
     </main>
 
+    <div class="share-sheet" id="shareSheet" hidden>
+      <div class="share-sheet__backdrop" data-close-share></div>
+      <section class="share-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
+        <div class="share-sheet__handle" aria-hidden="true"></div>
+        <h2 id="shareSheetTitle">Share Contact</h2>
+        <button id="nativeShareOption" type="button">Share via device</button>
+        <a href="./gargi-chandane.vcf" download>Download contact</a>
+        <button id="copyLinkOption" type="button">Copy card link</button>
+        <button id="copyContactOption" type="button">Copy contact details</button>
+        <button class="share-sheet__close" type="button" data-close-share>Close</button>
+      </section>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="./app.js?v=3"></script>
+    <script src="./app.js?v=4"></script>
   </body>
 </html>
