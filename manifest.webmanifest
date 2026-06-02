@@ -1,13 +1,14 @@
 {
   "name": "Gargi Chandane E-Visiting Card",
   "short_name": "Gargi Card",
+  "id": "/gargi-card/",
   "description": "Installable e-visiting card for Gargi Chandane.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fbfaf6",
-  "theme_color": "#102524",
+  "background_color": "#1E1E1E",
+  "theme_color": "#1E1E1E",
   "categories": ["business", "productivity"],
   "icons": [
     {

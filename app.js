@@ -31,6 +31,8 @@ const shareSheet = document.querySelector("#shareSheet");
 const nativeShareOption = document.querySelector("#nativeShareOption");
 const copyLinkOption = document.querySelector("#copyLinkOption");
 const copyContactOption = document.querySelector("#copyContactOption");
+const installAppOption = document.querySelector("#installAppOption");
+let installPromptEvent;
 
 document.querySelector("#qrCode").src = qrUrl;
 const whatsappLink = document.querySelector("#whatsappLink");
@@ -117,6 +119,33 @@ copyContactOption.addEventListener("click", () => {
 });
 document.querySelectorAll("[data-close-share]").forEach((element) => {
   element.addEventListener("click", closeShareSheet);
+});
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPromptEvent = event;
+  installAppOption.hidden = false;
+});
+
+installAppOption.addEventListener("click", async () => {
+  if (!installPromptEvent) {
+    showToast("Open this page in Android Chrome and choose Install app.");
+    return;
+  }
+
+  installPromptEvent.prompt();
+  const choice = await installPromptEvent.userChoice;
+  installPromptEvent = null;
+  installAppOption.hidden = true;
+  if (choice.outcome === "accepted") {
+    closeShareSheet();
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  installPromptEvent = null;
+  installAppOption.hidden = true;
+  showToast("App installed.");
 });
 
 if ("serviceWorker" in navigator) {
