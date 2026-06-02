@@ -5,7 +5,10 @@
   --button: #222222;
   --button-pressed: #373737;
   --frame-width: 374px;
-  --content-width: 334px;
+  --page-padding-x: 20px;
+  --page-padding-top: 60px;
+  --page-padding-bottom: 20px;
+  --content-width: min(334px, calc(100vw - (var(--page-padding-x) * 2)));
   font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -49,16 +52,40 @@ button {
 
 .card {
   width: min(100vw, var(--frame-width));
-  min-height: 863px;
+  min-height: max(863px, 100vh);
   display: flex;
   flex-direction: column;
   gap: 40px;
   align-items: flex-start;
-  padding: 60px 20px 20px;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.32)),
-    url("./assets/dark-foliage.png") center / cover no-repeat;
+  padding: var(--page-padding-top) var(--page-padding-x) var(--page-padding-bottom);
+  background: #1e1e1e;
   overflow: hidden;
+  position: relative;
+}
+
+.background-video,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.background-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.overlay {
+  background: rgba(30, 30, 30, 0.9);
+  z-index: 1;
+}
+
+.intro,
+.contact-list,
+.qr-area {
+  position: relative;
+  z-index: 2;
 }
 
 .intro {
@@ -210,7 +237,7 @@ h1 {
 
 @media (max-width: 373px) {
   :root {
-    --content-width: calc(100vw - 40px);
+    --content-width: calc(100vw - (var(--page-padding-x) * 2));
   }
 
   .card {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "gargi-card-v2";
+const CACHE_NAME = "gargi-card-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/dark-foliage.png",
+  "./assets/forest-trees.mp4",
   "./assets/figma-phone.svg",
   "./assets/figma-email.svg",
   "./assets/figma-location.svg"
