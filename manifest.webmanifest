@@ -1,0 +1,46 @@
+{
+  "name": "Gargi Chandane E-Visiting Card",
+  "short_name": "Gargi Card",
+  "description": "Installable e-visiting card for Gargi Chandane.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfaf6",
+  "theme_color": "#102524",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Save Contact",
+      "short_name": "Save",
+      "description": "Download Gargi Chandane's vCard.",
+      "url": "./gargi-chandane.vcf"
+    },
+    {
+      "name": "WhatsApp",
+      "short_name": "WhatsApp",
+      "description": "Message Gargi Chandane on WhatsApp.",
+      "url": "https://wa.me/917718017546"
+    }
+  ]
+}

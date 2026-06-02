@@ -1,0 +1,227 @@
+:root {
+  color-scheme: dark;
+  --white: #ffffff;
+  --black: #000000;
+  --button: #222222;
+  --button-pressed: #373737;
+  --frame-width: 374px;
+  --content-width: 334px;
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0a0d0d;
+  color: var(--white);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.34) 48%, rgba(0, 0, 0, 0.72)),
+    #111817;
+  padding: 0;
+}
+
+.card {
+  width: min(100vw, var(--frame-width));
+  min-height: 863px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 60px 20px 20px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.32)),
+    url("./assets/dark-foliage.png") center / cover no-repeat;
+  overflow: hidden;
+}
+
+.intro {
+  width: var(--content-width);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  width: 100%;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+.roles {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roles p {
+  font-size: 15.625px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+.roles span {
+  font-size: 25px;
+}
+
+.contact-list {
+  width: var(--content-width);
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+}
+
+.contact-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--white);
+  font-size: 15.65px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.contact-row img {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  object-fit: contain;
+  margin-top: 2px;
+}
+
+.contact-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qr-area {
+  width: var(--content-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#qrCode {
+  display: block;
+  width: var(--content-width);
+  height: var(--content-width);
+  object-fit: cover;
+  background: #fff;
+}
+
+.save-button {
+  width: 100%;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 0;
+  background: var(--button);
+  color: var(--white);
+  font-family: "Uber Move Text", Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 999px 999px 0 rgba(255, 255, 255, 0.04);
+}
+
+.save-button:active,
+.save-button:focus-visible {
+  background: var(--button-pressed);
+  outline: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(24px);
+  max-width: min(334px, calc(100% - 32px));
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 720px) {
+  .screen {
+    place-items: center;
+    padding: 32px;
+  }
+
+  .card {
+    box-shadow: 0 24px 90px rgba(0, 0, 0, 0.58);
+  }
+}
+
+@media (max-width: 373px) {
+  :root {
+    --content-width: calc(100vw - 40px);
+  }
+
+  .card {
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: clamp(32px, 10.7vw, 40px);
+  }
+
+  .roles span {
+    font-size: clamp(21px, 6.7vw, 25px);
+  }
+}
